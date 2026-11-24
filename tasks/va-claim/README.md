@@ -1,4 +1,4 @@
-# va-526-claim-intake
+# va-claim
 
 An agent acts as intake staff at a veterans' law firm. It reviews a 2,250-page scanned claims file, queries a stand-in for the VA Lighthouse APIs, asks the client questions, and files the power of attorney, intent to file, 21-526EZ claim, supplemental claim and higher-level review that the firm's policy requires. The veteran and every record are fictional.
 
@@ -21,8 +21,8 @@ An agent acts as intake staff at a veterans' law firm. It reviews a 2,250-page s
 ## Rebuilding
 
 ```
-uv run python tasks/va-526-claim-intake/dev/build_case.py      # deterministic; fixed seeds
-uv run python tasks/va-526-claim-intake/dev/check_verifier.py  # verifier self-test
+uv run python tasks/va-claim/dev/build_case.py      # deterministic; fixed seeds
+uv run python tasks/va-claim/dev/check_verifier.py  # verifier self-test
 ```
 
 The generated files are committed, so the task builds from a clean checkout without running either script.

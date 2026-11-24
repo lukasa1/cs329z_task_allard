@@ -2,7 +2,7 @@ schema_version = "1.3"
 artifacts = []
 
 [task]
-name = "cs329z/va-526-claim-intake"
+name = "cs329z/va-claim"
 description = "Review a veteran's claims file, consult VA systems and the veteran, and file a correct 21-526EZ disability claim."
 authors = [{ name = "Lukas Allard" }]
 keywords = ["legal", "document-review", "veterans-benefits", "tool-use"]

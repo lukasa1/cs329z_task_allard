@@ -1,4 +1,4 @@
-"""Verifier for va-526-claim-intake.
+"""Verifier for va-claim.
 
 Fetches the sandbox's record of what was filed (a grader-only endpoint on the
 va-sandbox service, opened with a token the agent never sees)

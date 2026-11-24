@@ -2,7 +2,7 @@
 
 Run from the repository root:
 
-    uv run python tasks/va-526-claim-intake/dev/build_case.py
+    uv run python tasks/va-claim/dev/build_case.py
 
 Everything is derived from the CASE facts below with a fixed random seed, so
 the output is identical on every run. The veteran and every record are

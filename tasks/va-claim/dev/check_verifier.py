@@ -1,6 +1,6 @@
 """Run the verifier against correct, incomplete and wrong filings.
 
-    uv run python tasks/va-526-claim-intake/dev/check_verifier.py
+    uv run python tasks/va-claim/dev/check_verifier.py
 
 Starts the sandbox server locally for each scenario, files what the scenario
 describes, runs tests/test_outputs.py against it and prints the reward. Used

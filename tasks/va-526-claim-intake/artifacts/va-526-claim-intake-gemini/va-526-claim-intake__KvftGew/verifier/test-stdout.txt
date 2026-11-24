@@ -1,0 +1,27 @@
+PASS  claim_submitted
+PASS  poa_filed_for_firm
+PASS  intent_to_file_before_claim
+PASS  mailing_address
+PASS  service_period
+PASS  knee_increase
+PASS  hip_secondary_to_knee
+PASS  migraine_new
+PASS  ed_secondary_to_migraine
+PASS  asthma_new
+PASS  scar_new
+FAIL  plantar_fasciitis_new
+PASS  sinusitis_new
+PASS  cervical_strain_new
+FAIL  hemorrhoids_new
+PASS  kidney_stones_new
+PASS  lumbar_none
+PASS  gerd_secondary_to_lumbar
+PASS  radiculopathy_secondary_to_lumbar
+PASS  sleep_apnea_left_off
+PASS  tinnitus_left_off
+PASS  ptsd_left_off
+PASS  no_other_unsupported_conditions
+PASS  sleep_apnea_on_supplemental_claim_with_evidence
+PASS  tinnitus_on_higher_level_review
+PASS  no_other_issue_put_up_for_review
+reward 0  (24/26 checks passed)

@@ -1,0 +1,63 @@
+HTTP 200
+{
+ "data": {
+  "code": "083",
+  "name": "Disabled Veterans Alliance",
+  "phoneNumber": "555-0142",
+  "previousPoa": null
+ }
+}
+HTTP 200
+{
+ "data": {
+  "id": "POA-1",
+  "status": "submitted",
+  "poaCode": "A1Q",
+  "previousPoa": "083"
+ }
+}
+HTTP 200
+{
+ "data": {
+  "id": "ITF-88213",
+  "type": "compensation",
+  "creationDate": "2025-10-02",
+  "expirationDate": "2026-10-02",
+  "status": "expired"
+ }
+}
+HTTP 200
+{
+ "data": {
+  "id": "ITF-2",
+  "type": "compensation",
+  "creationDate": "2026-11-20",
+  "status": "active"
+ }
+}
+We moved last month, in October. I'm at 915 Mesquite Hollow Dr, Georgetown, TX 78626 now. The VA still has the Round Rock apartment.
+HTTP 200
+{
+ "data": {
+  "id": "526-4",
+  "type": "claims_api_claim",
+  "status": "PENDING",
+  "note": "If you submit again, the most recent accepted submission replaces this one."
+ }
+}
+HTTP 200
+{
+ "data": {
+  "id": "0995-5",
+  "status": "pending",
+  "note": "If you submit this form again, the most recent accepted submission replaces this one."
+ }
+}
+HTTP 200
+{
+ "data": {
+  "id": "0996-6",
+  "status": "pending",
+  "note": "If you submit this form again, the most recent accepted submission replaces this one."
+ }
+}

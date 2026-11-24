@@ -1,0 +1,16 @@
+# Adds the VA sandbox as a second service next to Harbor's default `main`
+# service (the agent's container, built from ./Dockerfile).
+services:
+  main:
+    depends_on:
+      va-sandbox:
+        condition: service_healthy
+
+  va-sandbox:
+    build:
+      context: ./sandbox
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

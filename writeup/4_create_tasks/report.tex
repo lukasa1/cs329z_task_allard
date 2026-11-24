@@ -7,49 +7,47 @@
 
 \begin{document}
 
-\section*{Task ID: \underline{\hspace{0.62\linewidth}}}
+\section*{Task ID: \underline{\texttt{va-526-claim-intake}}}
 
 \subsection*{Description}
-Describe the task, the capability it measures, its environment, and the initial assets provided to the agent.
+The agent is intake staff at a veterans' law firm and must work out what belongs in a new client's VA disability claim and file it. The capability measured is \textbf{complete and accurate review of a large, degraded record against explicit rules}, followed by multi-step filing through an API.
+The agent's container holds a fictional 2{,}254-page claims file (scanned text with OCR errors; about 40 pages matter), the firm's intake policy, and verbatim 38~CFR and VA manual sections. A second container runs a stand-in for the VA Lighthouse APIs and a scripted client reached by \texttt{ask-veteran}. A correct result needs five filings: power of attorney, a new intent to file, a 21-526EZ with 10 conditions and 4 nested secondaries, a supplemental claim, and a higher-level review. Two facts are known only to the client.
 
-\vspace{1.1in}
-
+\vspace{-0.4em}
 \subsection*{Construction}
-Explain how you constructed the task and which verification techniques you used.
+One script holds the case as structured facts and generates the documents, API data, answer key (by applying the policy rules to the facts) and oracle from them with fixed seeds. The verifier reads what the sandbox received through a token-protected endpoint and makes 26 checks; the reward is 1 only if all pass. I tested it on 17 scripted filings: doing nothing scores 0; the oracle and a correct filing with different codes, order and formatting score 1; twelve plausible errors (a missed condition, uncorrected dates, claiming everything) score 0. The sandbox got its own container after a pilot agent decompiled it to read the client's replies. Difficulty was tuned over six pilots by adding single-page conditions and scan noise, never by making the rules vaguer.
 
-\vspace{1.1in}
-
+\vspace{-0.4em}
 \subsection*{Outcomes}
-
+\vspace{-0.6em}
 \begin{center}
-\renewcommand{\arraystretch}{1.3}
+\renewcommand{\arraystretch}{1.05}\small
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xccccc}
   \toprule
   Metric & Attempt 1 & Attempt 2 & Attempt 3 & Attempt 4 & Attempt 5 \\
   \midrule
-  Verifier reward & & & & & \\
-  Wall-clock time & & & & & \\
-  Tokens or cost & & & & & \\
+  Reward (checks passed) & 0 (25/26) & 0 (24/26) & 0 (24/26) & 0 (25/26) & 1 (26/26) \\
+  Wall-clock time & 5m50s & 6m58s & 5m33s & 3m45s & 6m11s \\
+  Tokens in / out & 3.3M / 11k & 7.5M / 20k & 3.1M / 10k & 1.7M / 9k & 4.7M / 10k \\
   \bottomrule
 \end{tabularx}
 \end{center}
+\vspace{-0.4em}
+All five attempts got every rule-based item right (review lanes, secondaries, corrected dates, the client's refusal); every failure was a claimable condition left off. Attempts 2 and 3 never displayed the relevant pages: their listings exceeded the harness's 10k-character output limit and they did not notice the truncation. Attempt 4 is the most informative: it read a 2025 note saying the condition began ``in the Army in 2014'', searched the service records for ``hemorrhoid'', found nothing because the 2014 record says ``piles'', and dropped a valid claim. Attempt 1 displayed the urology note twice, then silently lost the item from its list of 14 conditions.
 
-Summarize the most informative success, failure, or difference between models.
-
-\vspace{0.65in}
-
+\vspace{-0.5em}
 \subsection*{Self-assessment}
-
+\vspace{-0.6em}
 \begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{>{\bfseries\raggedright\arraybackslash}p{0.25\linewidth}p{0.15\linewidth}X}
+\renewcommand{\arraystretch}{1.05}\small
+\begin{tabularx}{\linewidth}{>{\bfseries\raggedright\arraybackslash}p{0.24\linewidth}cX}
   \toprule
-  Axis & Rating (1--5) & Brief justification \\
+  Axis & 1--5 & Brief justification \\
   \midrule
-  Reproducibility & & \\
-  Capability & & \\
-  Task--verifier fidelity & & \\
-  Difficulty & & \\
+  Reproducibility & 5 & Pinned image, generated files committed; oracle scores 1 in 30\,s. \\
+  Capability & 5 & Real claims work; 49--86 steps across files, APIs and the client. \\
+  Task--verifier fidelity & 4 & Every check is stated in the policy. Known flaw: the scripted client matches ``mental'' inside ``supplemental'' and adds its PTSD refusal to that reply (3 of 74 questions); no attempt was misled. \\
+  Difficulty & 4 & 1 of 5 succeeded; failures tie to the capability. Counting pilots, 6 of 15 runs on the noisy file succeeded. \\
   \bottomrule
 \end{tabularx}
 \end{center}

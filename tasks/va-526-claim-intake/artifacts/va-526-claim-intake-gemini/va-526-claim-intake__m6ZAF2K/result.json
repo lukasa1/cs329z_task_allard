@@ -1,0 +1,111 @@
+{
+    "id": "7a16831f-825a-42a4-a16f-a038ef36bde3",
+    "task_name": "cs329z/va-526-claim-intake",
+    "trial_name": "va-526-claim-intake__m6ZAF2K",
+    "trial_uri": "file:///Users/lukasallard/Files/Stanford/GSB/Classes/MBA3/Fall/AI%20Agents/hw2/tasks/va-526-claim-intake/artifacts/va-526-claim-intake-gemini/va-526-claim-intake__m6ZAF2K",
+    "task_id": {
+        "path": "tasks/va-526-claim-intake"
+    },
+    "source": null,
+    "task_checksum": "88765423321898baa877ef192806bccd66f6cdffe1e4aa92c32716dad3bc2ae5",
+    "config": {
+        "task": {
+            "path": "tasks/va-526-claim-intake",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "va-526-claim-intake__m6ZAF2K",
+        "trials_dir": "tasks/va-526-claim-intake/artifacts/va-526-claim-intake-gemini",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "pinned_agent:MiniSweAgent",
+            "model_name": "openrouter/google/gemini-3.8-flash",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "9830b71f-d9c3-4d19-8993-b1c44b24d22c"
+    },
+    "agent_info": {
+        "name": "mini-swe-agent",
+        "version": "2.4.6",
+        "model_info": {
+            "name": "google/gemini-3.8-flash",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1700693,
+        "n_cache_tokens": 1562296,
+        "n_output_tokens": 9241,
+        "cost_usd": 0.0,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-11-24T01:11:55.532261Z",
+    "finished_at": "2026-11-24T01:15:40.239997Z",
+    "environment_setup": {
+        "started_at": "2026-11-24T01:11:55.568238Z",
+        "finished_at": "2026-11-24T01:12:03.236578Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-24T01:12:03.236709Z",
+        "finished_at": "2026-11-24T01:12:32.238403Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-24T01:12:32.240819Z",
+        "finished_at": "2026-11-24T01:15:15.950259Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-24T01:15:16.978064Z",
+        "finished_at": "2026-11-24T01:15:17.386546Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,10 @@
+{
+    "job_name": "va-526-claim-intake-oracle",
+    "jobs_dir": "tasks/va-526-claim-intake/artifacts",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "tasks/va-526-claim-intake"
+        }
+    ]
+}

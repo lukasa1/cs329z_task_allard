@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Send one message to the veteran and print his reply.  Usage: ask-veteran "your question" """
+import json, os, sys, urllib.request
+BASE = os.environ.get("VA_SANDBOX_URL", "http://va-sandbox:8080")
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
+req = urllib.request.Request(BASE + "/veteran/messages", data=json.dumps({"message": " ".join(sys.argv[1:])}).encode(),
+                             method="POST", headers={"apikey": "sandbox-7f3c9a", "Content-Type": "application/json"})
+with urllib.request.urlopen(req) as r:
+    print(json.loads(r.read())["reply"])

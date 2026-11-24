@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/django__django-11099"
+    },
+    "trial_name": "django__django-11099__J9A5665",
+    "trials_dir": "writeup/3_run_example_tasks/artifacts/swebench-django-11099",
+    "agent": {
+        "import_path": "pinned_agent:MiniSweAgent",
+        "model_name": "openrouter/google/gemini-3.8-flash"
+    },
+    "job_id": "ebda3ddf-4c68-4490-8f28-c646a671157f"
+}

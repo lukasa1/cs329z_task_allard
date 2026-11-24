@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/va-526-claim-intake"
+    },
+    "trial_name": "va-526-claim-intake__5JaKCXr",
+    "trials_dir": "tasks/va-526-claim-intake/artifacts/va-526-claim-intake-gemini",
+    "agent": {
+        "import_path": "pinned_agent:MiniSweAgent",
+        "model_name": "openrouter/google/gemini-3.8-flash"
+    },
+    "job_id": "9830b71f-d9c3-4d19-8993-b1c44b24d22c"
+}

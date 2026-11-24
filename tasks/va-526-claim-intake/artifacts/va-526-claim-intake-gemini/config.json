@@ -1,0 +1,17 @@
+{
+    "job_name": "va-526-claim-intake-gemini",
+    "jobs_dir": "tasks/va-526-claim-intake/artifacts",
+    "n_attempts": 5,
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "import_path": "pinned_agent:MiniSweAgent",
+            "model_name": "openrouter/google/gemini-3.8-flash"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/va-526-claim-intake"
+        }
+    ]
+}
